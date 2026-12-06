@@ -1,0 +1,10 @@
+# Editor and system files
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Logs
+*.log
+
+# Never commit real hosting passwords (see CONVENTIONS.md, section 6)

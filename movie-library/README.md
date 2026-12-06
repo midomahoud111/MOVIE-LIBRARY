@@ -1,9 +1,5 @@
 # Reelhouse - Movie Library
 
-موقع مكتبة أفلام (مشروع كورس Web Development). فيه تسجيل حساب، عرض الأفلام، بحث وفلترة وترتيب، تفاصيل الفيلم، تقييم من 10، وقائمة مفضلة لكل مستخدم.
-
-**التقنيات:** HTML, CSS, JavaScript, PHP (mysqli), MySQL.
-
 ## تشغيل المشروع على جهازك (XAMPP)
 
 1. شغّل **Apache** و**MySQL** من XAMPP Control Panel.

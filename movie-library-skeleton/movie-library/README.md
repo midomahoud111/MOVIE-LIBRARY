@@ -3,7 +3,7 @@
 
 **التقنيات:** HTML, CSS, JavaScript, PHP (mysqli), MySQL.
 
-## تشغيل المشروع على جهازك (XAMPP)
+## تشغيل المشروع على جهازك عن طريق (XAMPP)
 
 1. شغّل **Apache** و**MySQL** من XAMPP Control Panel.
 2. اعمل Clone للمستودع **داخل** `C:\xampp\htdocs\` (فولدر اسمه `movie-library`).

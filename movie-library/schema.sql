@@ -1,24 +1,22 @@
 -- =====================================================
 -- Reelhouse (Movie Library) - database schema
 -- =====================================================
-
+SET NAMES utf8mb4;
 DROP TABLE IF EXISTS watchlist;
 DROP TABLE IF EXISTS ratings;
 DROP TABLE IF EXISTS users;
 DROP TABLE IF EXISTS movies;
-
 -- users one row per account 
 -- movies one row per movie
 -- ratings which user rated which movie, from 1 to 10
 -- watchlist which user saved which movie
-
 CREATE TABLE users (
   id INT AUTO_INCREMENT PRIMARY KEY,
   username VARCHAR(50) NOT NULL UNIQUE,
   email VARCHAR(100) NOT NULL UNIQUE,
   password_hash VARCHAR(255) NOT NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE movies (
   id INT AUTO_INCREMENT PRIMARY KEY,
   title VARCHAR(150) NOT NULL,
@@ -30,16 +28,16 @@ CREATE TABLE movies (
   poster VARCHAR(150),
   imdb_rating DECIMAL(3,1),
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE ratings (
   id INT AUTO_INCREMENT PRIMARY KEY,
   user_id INT NOT NULL,
   movie_id INT NOT NULL,
-  score TINYINT NOT NULL,
+  score TINYINT NOT NULL CHECK (score BETWEEN 1 AND 10),
   UNIQUE (user_id, movie_id),
   FOREIGN KEY (user_id) REFERENCES users(id),
   FOREIGN KEY (movie_id) REFERENCES movies(id)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE watchlist (
   id INT AUTO_INCREMENT PRIMARY KEY,
   user_id INT NOT NULL,
@@ -48,7 +46,7 @@ CREATE TABLE watchlist (
   UNIQUE (user_id, movie_id),
   FOREIGN KEY (user_id) REFERENCES users(id),
   FOREIGN KEY (movie_id) REFERENCES movies(id)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 INSERT INTO movies (title, release_year, director, cast_main, genre, summary, poster, imdb_rating) VALUES
 ('Dune: Part Two',2024,'Denis Villeneuve','Timothée Chalamet, Zendaya','Sci-Fi','Paul Atreides joins the Fremen on the desert planet Arrakis and rises as a leader among them while seeking revenge on the conspirators who destroyed his family. As the war for the planet grows and he falls for Chani, he must choose between his love and the terrible future he has foreseen.','movie-1.svg',8.5),
@@ -78,4 +76,3 @@ INSERT INTO movies (title, release_year, director, cast_main, genre, summary, po
 ('The Creator',2023,'Gareth Edwards','John David Washington, Gemma Chan','Sci-Fi','In a future war between humans and artificial intelligence, a former soldier is hired to find and destroy the weapon that could end the conflict. He discovers it takes the shape of a child, which forces him to question which side he is really on.','movie-25.svg',6.7),
 ('Nosferatu',2024,'Robert Eggers','Lily-Rose Depp, Bill Skarsgård','Horror','A young woman in 19th-century Germany is haunted by dark visions and by an ancient vampire who becomes obsessed with her. When he descends on her town, her husband and a group of scholars race to stop the plague he brings with him.','movie-26.svg',6.6),
 ('Mad Max Beyond Thunderdome',1985,'George Miller, George Ogilvie','Mel Gibson, Tina Turner','Action','Max is cheated out of his belongings and finds himself in Bartertown, a lawless trading city ruled by a ruthless queen. After a deadly arena fight, he ends up leading a tribe of lost children who dream of a better place.','movie-27.svg',6.2);
-

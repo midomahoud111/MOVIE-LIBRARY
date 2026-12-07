@@ -38,7 +38,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
 
 include 'includes/header.php';
 ?>
-<link rel="stylesheet" href="css/login.css"> <!-- بيحمل ملف ال css بتاع الصفحة -->
+<link rel="stylesheet" href="css/login.css">
+<!-- بيحمل ملف ال css بتاع الصفحة -->
 
 <main class="login-page">
   <section class="login-box">

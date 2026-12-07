@@ -1,5 +1,5 @@
 -- =====================================================
--- Reelhouse (Movie Library) - database schema
+-- EGYWORSE (Movie Library) - database schema
 -- =====================================================
 SET NAMES utf8mb4;
 DROP TABLE IF EXISTS watchlist;

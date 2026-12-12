@@ -1,0 +1,281 @@
+/* Watchlist page */
+.watchlist-page {
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 36px 20px 60px;
+}
+
+.watchlist-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 28px;
+    padding: 23px 25px;
+    background: var(--surface-glass);
+    border: 1px solid var(--surface-border);
+    border-radius: 18px;
+}
+
+.watchlist-header h1 {
+    margin: 0;
+    color: var(--text-main);
+    font-size: 1.7rem;
+}
+
+.btn-browse {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 18px;
+    color: #fff;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    border-radius: 30px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: transform .2s, filter .2s;
+}
+
+.btn-browse:hover {
+    color: #fff;
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+.watchlist-empty {
+    padding: 65px 22px;
+    text-align: center;
+    background: var(--surface-glass);
+    border: 1px dashed rgba(161, 167, 196, .35);
+    border-radius: 18px;
+}
+
+.watchlist-empty p {
+    margin: 0 0 12px;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+.watchlist-empty a {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 10px 17px;
+    color: var(--accent-secondary);
+    border: 1px solid rgba(56,189,248,.3);
+    border-radius: 25px;
+}
+
+.watchlist-empty a:hover {
+    color: #fff;
+    background: rgba(56,189,248,.12);
+}
+
+.watchlist-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.watchlist-item {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    background: var(--surface-glass);
+    border: 1px solid var(--surface-border);
+    border-radius: 16px;
+}
+
+.watchlist-item .movie-card {
+    flex: 1;
+}
+
+.remove-form {
+    margin-top: 10px;
+}
+
+.btn-remove,
+.btn-remove-sm {
+    padding: 9px 16px;
+    color: #fca5a5;
+    background: rgba(239,68,68,.13);
+    border: 1px solid rgba(239,68,68,.42);
+    border-radius: 25px;
+    font: inherit;
+    font-size: .9rem;
+    transition: background .2s, transform .2s;
+}
+
+.btn-remove {
+    width: 100%;
+}
+
+.btn-remove:hover,
+.btn-remove-sm:hover {
+    color: #fff;
+    background: rgba(239,68,68,.28);
+    transform: translateY(-1px);
+}
+
+.watchlist-summary {
+    margin-top: 38px;
+    padding: 23px;
+    overflow: hidden;
+    background: var(--surface-glass);
+    border: 1px solid var(--surface-border);
+    border-radius: 18px;
+}
+
+.watchlist-summary h2 {
+    margin: 0 0 18px;
+    color: var(--text-main);
+    font-size: 1.35rem;
+}
+
+.watchlist-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.watchlist-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(0,0,0,.12);
+}
+
+.watchlist-table th,
+.watchlist-table td {
+    padding: 13px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--surface-border);
+    white-space: nowrap;
+}
+
+.watchlist-table th {
+    color: var(--accent-secondary);
+    background: rgba(35,37,46,.85);
+    font-size: .88rem;
+}
+
+.watchlist-table td {
+    color: #dce1f5;
+    font-size: .9rem;
+}
+
+.watchlist-table td a {
+    color: var(--accent-secondary);
+}
+
+.watchlist-table td a:hover {
+    text-decoration: underline;
+}
+
+.watchlist-table tbody tr:hover {
+    background: rgba(255,255,255,.035);
+}
+
+.watchlist-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.watchlist-table form {
+    margin: 0;
+}
+
+.btn-remove-sm {
+    padding: 6px 12px;
+    font-size: .82rem;
+}
+
+/* Movie cards */
+.watchlist-page .movie-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    color: inherit;
+    background: var(--surface-card);
+    border: 1px solid var(--surface-border);
+    border-radius: 13px;
+    transition: transform .2s, border-color .2s;
+}
+
+.watchlist-page .movie-card:hover {
+    color: inherit;
+    transform: translateY(-4px);
+    border-color: var(--accent-primary);
+}
+
+.watchlist-page .movie-poster {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+}
+
+.watchlist-page .movie-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    padding: 13px;
+}
+
+.watchlist-page .movie-title {
+    margin: 0;
+    color: var(--text-main);
+    font-size: 1rem;
+}
+
+.watchlist-page .movie-meta {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: .83rem;
+}
+
+.watchlist-page .movie-rating {
+    align-self: flex-start;
+    margin-top: auto;
+    padding: 3px 9px;
+    color: var(--accent-amber);
+    background: rgba(245,158,11,.12);
+    border-radius: 20px;
+    font-size: .85rem;
+}
+
+@media (max-width: 900px) {
+    .watchlist-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .watchlist-page {
+        padding: 24px 13px 42px;
+    }
+
+    .watchlist-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 19px;
+    }
+
+    .watchlist-header h1 {
+        font-size: 1.4rem;
+    }
+
+    .watchlist-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+        gap: 12px;
+    }
+
+    .watchlist-summary {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 420px) {
+    .watchlist-grid {
+        grid-template-columns: 1fr;
+    }
+}

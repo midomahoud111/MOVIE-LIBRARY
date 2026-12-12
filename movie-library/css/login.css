@@ -1,0 +1,121 @@
+/* Login page — Movie Library */
+.login-page {
+    width: 100%;
+    min-height: calc(100vh - 190px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 55px 20px;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 460px;
+    padding: 38px;
+    background: var(--surface-glass);
+    border: 1px solid var(--surface-border);
+    border-radius: 22px;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, .38);
+    backdrop-filter: blur(14px);
+}
+
+.login-box h1 {
+    margin: 0 0 28px;
+    color: var(--text-main);
+    text-align: center;
+    font-size: 2rem;
+}
+
+.login-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.login-box label {
+    margin-top: 8px;
+    color: var(--text-muted);
+    font-size: .94rem;
+}
+
+.login-box input {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 15px;
+    color: var(--text-main);
+    background: rgba(0, 0, 0, .28);
+    border: 1px solid var(--surface-border);
+    border-radius: 11px;
+    font: inherit;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.login-box input:focus {
+    border-color: var(--accent-secondary);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, .13);
+}
+
+.login-box button {
+    min-height: 49px;
+    margin-top: 18px;
+    padding: 12px 20px;
+    color: #fff;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    border: 0;
+    border-radius: 30px;
+    font: inherit;
+    font-weight: 700;
+    transition: transform .2s, filter .2s;
+}
+
+.login-box button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+.login-switch {
+    margin: 24px 0 0;
+    color: var(--text-muted);
+    text-align: center;
+    font-size: .94rem;
+}
+
+.login-switch a {
+    color: var(--accent-secondary);
+    font-weight: 700;
+}
+
+.login-switch a:hover {
+    text-decoration: underline;
+}
+
+.form-error {
+    margin: 0 0 18px;
+    padding: 12px 15px;
+    color: #fecaca;
+    background: rgba(239, 68, 68, .12);
+    border: 1px solid rgba(239, 68, 68, .38);
+    border-radius: 10px;
+    font-size: .9rem;
+}
+
+.form-error[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 520px) {
+    .login-page {
+        min-height: auto;
+        padding: 38px 14px;
+    }
+
+    .login-box {
+        padding: 27px 20px;
+        border-radius: 17px;
+    }
+
+    .login-box h1 {
+        font-size: 1.7rem;
+    }
+}

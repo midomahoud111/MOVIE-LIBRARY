@@ -1,17 +1,18 @@
 
 /* =====================================
-   EgyWorse - Common Styles
+   EgyWorse - COMMON CSS
    ===================================== */
 
+/* Font */
 @font-face {
     font-family: 'HyperSans';
     src: url('../MiSansLatin-Heavy.ttf') format('truetype');
-    font-weight: normal;
+    font-weight: 400 900;
     font-style: normal;
+    font-display: swap;
 }
 
-/* Global Colors */
-
+/* Global Variables */
 :root {
     --bg-main: #0b0d17;
     --surface-card: #1a1c25;
@@ -25,122 +26,180 @@
 
     --text-main: #ffffff;
     --text-muted: #a1a7c4;
+
+    --transition-fast: 0.2s ease;
+    --border-radius: 12px;
 }
 
-/* General Settings */
-
-* {
+/* Reset */
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 80px;
 }
 
 body {
     margin: 0;
+    min-height: 100vh;
     font-family: 'HyperSans', Arial, sans-serif;
     background-color: var(--bg-main);
     color: var(--text-main);
-    min-height: 100vh;
+    line-height: 1.6;
 }
 
+/* Links */
 a {
     color: var(--accent-secondary);
     text-decoration: none;
+    transition: color var(--transition-fast);
 }
 
+a:hover {
+    color: var(--text-main);
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--accent-secondary);
+    outline-offset: 4px;
+}
+
+/* Images */
 img {
-    max-width: 100%;
     display: block;
+    max-width: 100%;
+    height: auto;
 }
 
+/* Buttons */
 button {
-    font-family: inherit;
+    font: inherit;
     cursor: pointer;
 }
 
 /* Header */
-
 .site-header {
     width: 100%;
     padding: 18px 30px;
-    background-color: var(--surface-card);
+    background-color: var(--bg-main);
     border-bottom: 1px solid var(--surface-border);
 
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
     gap: 20px;
 }
 
-.site-header .logo {
+.site-header a {
     color: var(--text-main);
-    font-size: 1.5rem;
-    font-weight: bold;
+    transition: color var(--transition-fast);
 }
 
-.site-header nav {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-}
-
-.site-header nav a {
-    color: var(--text-main);
-    transition: color 0.2s ease;
-}
-
-.site-header nav a:hover {
+.site-header a:hover {
     color: var(--accent-secondary);
 }
 
 /* Footer */
-
 .site-footer {
+    width: 100%;
     margin-top: 40px;
-    padding: 25px;
+    padding: 25px 20px;
     text-align: center;
     background-color: var(--surface-card);
     border-top: 1px solid var(--surface-border);
 }
 
 .site-footer p {
+    margin: 0;
     color: var(--text-muted);
 }
 
-/* Common Buttons */
+/* Shared Buttons */
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    padding: 11px 20px;
+    border: 1px solid transparent;
+    border-radius: 30px;
+
+    font-family: inherit;
+    font-weight: bold;
+    text-align: center;
+
+    cursor: pointer;
+    transition:
+        background-color var(--transition-fast),
+        color var(--transition-fast),
+        border-color var(--transition-fast),
+        transform var(--transition-fast);
+}
 
 .btn-primary {
-    background: linear-gradient(
-        135deg,
-        #4f46e5,
-        #7c3aed
-    );
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
     color: var(--text-main);
-    border: none;
-    border-radius: 30px;
-    padding: 11px 20px;
-    font-weight: bold;
-    transition: 0.2s ease;
 }
 
 .btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+    color: var(--text-main);
+    filter: brightness(1.1);
 }
 
-/* Responsive Header */
+.btn-secondary {
+    background-color: rgba(56, 189, 248, 0.08);
+    color: var(--accent-secondary);
+    border-color: rgba(56, 189, 248, 0.3);
+}
+
+.btn-secondary:hover {
+    background-color: rgba(56, 189, 248, 0.16);
+    color: var(--text-main);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* Responsive Layout */
+@media (max-width: 768px) {
+    .site-header {
+        padding: 15px 20px;
+        gap: 15px;
+    }
+}
 
 @media (max-width: 600px) {
     .site-header {
         flex-direction: column;
+        justify-content: center;
         padding: 15px;
     }
 
-    .site-header nav {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 14px;
+    .btn {
+        max-width: 100%;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
     }
 }

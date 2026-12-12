@@ -1,0 +1,240 @@
+
+/* =====================================
+   EgyWorse - HOME CSS
+   ===================================== */
+
+/* Home Page */
+
+.home-page {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 25px 20px 50px;
+}
+
+/* Hero Section */
+
+.hero {
+    min-height: 300px;
+    padding: 35px;
+    margin-bottom: 25px;
+
+    background-image:
+        linear-gradient(
+            rgba(11,13,23,0.35),
+            rgba(11,13,23,0.75)
+        ),
+        url('../images/movie.jpeg');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border-radius: 18px;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.hero-date {
+    display: inline-block;
+    padding: 8px 13px;
+    color: var(--text-main);
+    background: rgba(56,189,248,0.15);
+    border: 1px solid var(--accent-secondary);
+    border-radius: 10px;
+    font-size: 0.9rem;
+}
+
+.hero h1 {
+    color: var(--text-main);
+    font-size: 2.2rem;
+    margin: 15px 0;
+}
+
+.hero-subtitle {
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+/* Hero Actions */
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.hero-actions .btn {
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 30px;
+    transition: 0.2s ease;
+}
+
+.hero-actions .btn-primary {
+    background: linear-gradient(135deg,#4f46e5,#7c3aed);
+    color: white;
+    border: none;
+}
+
+.hero-actions .btn-secondary {
+    background: rgba(56,189,248,0.08);
+    color: var(--accent-secondary);
+    border: 1px solid rgba(56,189,248,0.3);
+}
+
+.hero-actions .btn:hover {
+    transform: translateY(-2px);
+}
+
+/* Home Sections */
+
+.home-section {
+    margin-bottom: 25px;
+    padding: 22px;
+    background: var(--surface-glass);
+    border: 1px solid var(--surface-border);
+    border-radius: 18px;
+}
+
+/* Section Header */
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.section-header h2 {
+    color: var(--text-main);
+    font-size: 1.4rem;
+    margin: 0;
+}
+
+.section-header a {
+    color: var(--accent-secondary);
+}
+
+.section-header a:hover {
+    color: var(--accent-primary);
+}
+
+/* Movies Grid */
+
+.movies-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+/* Movie Cards
+   Card HTML comes from card($m) in utilities.php.
+   These are shared assumptions to verify against its output. */
+
+.movies-grid > * {
+    min-width: 0;
+}
+
+.movies-grid img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Genre Table */
+
+.genre-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface-card);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.genre-table th {
+    background: #23252e;
+    color: var(--accent-secondary);
+    padding: 14px;
+    text-align: left;
+}
+
+.genre-table td {
+    color: var(--text-main);
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--surface-border);
+}
+
+.genre-table td a {
+    color: var(--accent-secondary);
+}
+
+.genre-table tbody tr:hover {
+    background: var(--surface-glass);
+}
+
+.genre-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .movies-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .home-page {
+        padding: 15px 12px;
+    }
+
+    .hero {
+        min-height: 250px;
+        padding: 22px;
+        background-position: center;
+    }
+
+    .hero h1 {
+        font-size: 1.6rem;
+    }
+
+    .hero-subtitle {
+        font-size: 0.95rem;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .movies-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-section {
+        padding: 14px;
+    }
+
+    .section-header {
+        flex-wrap: wrap;
+    }
+
+    .genre-table {
+        font-size: 0.85rem;
+    }
+
+    .genre-table th,
+    .genre-table td {
+        padding: 9px 7px;
+    }
+}

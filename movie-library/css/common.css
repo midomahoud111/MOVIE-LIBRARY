@@ -1,0 +1,146 @@
+
+/* =====================================
+   EgyWorse - Common Styles
+   ===================================== */
+
+@font-face {
+    font-family: 'HyperSans';
+    src: url('../MiSansLatin-Heavy.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* Global Colors */
+
+:root {
+    --bg-main: #0b0d17;
+    --surface-card: #1a1c25;
+    --surface-glass: rgba(255, 255, 255, 0.06);
+    --surface-border: #23252e;
+
+    --accent-primary: #6366f1;
+    --accent-secondary: #38bdf8;
+    --accent-amber: #f59e0b;
+    --accent-danger: #ef4444;
+
+    --text-main: #ffffff;
+    --text-muted: #a1a7c4;
+}
+
+/* General Settings */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'HyperSans', Arial, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    min-height: 100vh;
+}
+
+a {
+    color: var(--accent-secondary);
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* Header */
+
+.site-header {
+    width: 100%;
+    padding: 18px 30px;
+    background-color: var(--surface-card);
+    border-bottom: 1px solid var(--surface-border);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.site-header .logo {
+    color: var(--text-main);
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.site-header nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.site-header nav a {
+    color: var(--text-main);
+    transition: color 0.2s ease;
+}
+
+.site-header nav a:hover {
+    color: var(--accent-secondary);
+}
+
+/* Footer */
+
+.site-footer {
+    margin-top: 40px;
+    padding: 25px;
+    text-align: center;
+    background-color: var(--surface-card);
+    border-top: 1px solid var(--surface-border);
+}
+
+.site-footer p {
+    color: var(--text-muted);
+}
+
+/* Common Buttons */
+
+.btn-primary {
+    background: linear-gradient(
+        135deg,
+        #4f46e5,
+        #7c3aed
+    );
+    color: var(--text-main);
+    border: none;
+    border-radius: 30px;
+    padding: 11px 20px;
+    font-weight: bold;
+    transition: 0.2s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+}
+
+/* Responsive Header */
+
+@media (max-width: 600px) {
+    .site-header {
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    .site-header nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+    }
+}

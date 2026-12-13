@@ -1,157 +1,450 @@
+/* ==========================================================================
+   EgyWorse Home Page Stylesheet (css/home.css)
+   Matched to index_2.php: HyperOS dark glass aesthetic, aurora mesh glow,
+   standalone EgyWorse block logo, tilted spotlight card, and card sheen.
+   ========================================================================== */
 
-/* =========================================
-   MOVIE LIBRARY — HOME PAGE
-   Styles for index.php only.
-   ========================================= */
-
-.home-page {
-    width: min(100% - 40px, var(--content-width));
-    margin: 0 auto;
-    padding: 28px 0 52px;
+/* Load custom HyperSans font from the project root (one folder above css/) */
+@font-face {
+    font-family: 'HyperSans';
+    src: url('../MiSansLatin-Heavy.ttf') format('truetype'); /* Relative path up from css/ */
+    font-weight: normal;
+    font-style: normal;
 }
 
-/* Hero banner */
-.hero {
-    position: relative;
-    min-height: 330px;
-    display: flex;
-    align-items: center;
-    overflow: hidden;
-    margin-bottom: 28px;
-    padding: clamp(25px, 5vw, 48px);
-    isolation: isolate;
+/* Home-specific CSS variables extending/overriding common.css defaults */
+:root {
+    --bg-main: #0b0d17;                                    /* Deep navy-black page canvas */
+    --surface-card: #161926;                               /* Dark card & table fill */
+    --surface-glass: rgba(255, 255, 255, 0.055);           /* Translucent frosted glass panel fill */
+    --surface-border: rgba(255, 255, 255, 0.11);           /* Subtle glass border highlight */
+    --accent-primary: #6366f1;                             /* Indigo primary accent */
+    --accent-secondary: #38bdf8; 
+    --logo-light-purple: #c4b5fd;                          /* Sky-blue link & tag accent */
+    --accent-amber: #f59e0b;                               /* Gold star rating badge accent */
+    --logo-light-purple: #ceb1df;                          /* Pastel lavender tint for "Worse" in logo */
+    --text-main: #ffffff;                                  /* Primary white text */
+    --text-muted: #a1a7c4;                                 /* Secondary muted label text */
+    --content-width: 1220px;                               /* Max container width on desktop */
+    --transition-fast: 0.22s cubic-bezier(0.22, 1, 0.36, 1); /* Smooth ease-out curve for hover states */
+}
+
+/* Ambient multi-glow radial background layered behind the home page */
+body {
+    margin: 0;                                             /* Remove default browser margin */
+    font-family: 'HyperSans', Arial, sans-serif;           /* Use HyperSans with clean sans-serif fallback */
+    background-color: var(--bg-main);
     background-image:
-        linear-gradient(90deg, rgba(11, 13, 23, 0.96) 0%,
-        rgba(11, 13, 23, 0.78) 52%,
-        rgba(11, 13, 23, 0.35) 100%),
-        url('../images/movie.jpeg');
+        radial-gradient(circle at 12% 8%, rgba(99, 102, 241, 0.18), transparent 36%),  /* Top-left indigo glow */
+        radial-gradient(circle at 88% 14%, rgba(196, 113, 53, 0.13), transparent 34%), /* Top-right warm amber glow */
+        radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.09), transparent 42%); /* Bottom-center cyan glow */
+    color: var(--text-main);
+    min-height: 100vh;                                     /* Ensure background fills full viewport height */
+}
+
+/* Centered main wrapper with responsive horizontal gutters */
+.home-page {
+    width: min(100% - 40px, var(--content-width));         /* 20px side margin on small screens, max 1220px */
+    margin: 0 auto;                                        /* Center horizontally */
+    padding: 28px 0 56px;                                  /* Vertical spacing above and below content */
+}
+
+/* ==========================================================================
+   HERO BANNER (Left Text Column + Right Tilted Spotlight Poster)
+   ========================================================================== */
+.hero {
+    position: relative;                                    /* Anchor for the ::before top highlight line */
+    min-height: 360px;                                     /* Consistent hero height on desktop */
+    display: flex;                                         /* Side-by-side flex layout for content & spotlight */
+    align-items: center;                                   /* Vertically center both columns */
+    justify-content: space-between;                        /* Push .hero-content left and .hero-spotlight right */
+    gap: 32px;                                             /* Space between text column and spotlight card */
+    overflow: hidden;                                      /* Clip background gradients & glow to rounded corners */
+    margin-bottom: 30px;
+    padding: clamp(26px, 4.5vw, 48px);                     /* Fluid inner padding scaling with viewport */
+    background-color: #131629;
+    background-image:
+        radial-gradient(circle at 90% 18%, rgba(245, 158, 11, 0.24) 0%, transparent 42%), /* Spotlight warm aura */
+        radial-gradient(circle at 75% 82%, rgba(99, 102, 241, 0.35) 0%, transparent 48%), /* Indigo mesh glow */
+        linear-gradient(
+            105deg,
+            rgba(11, 13, 23, 0.96) 0%,                     /* Darkest on left so white hero text stays readable */
+            rgba(11, 13, 23, 0.82) 55%,
+            rgba(11, 13, 23, 0.45) 100%                    /* Fades out on right to reveal backdrop image */
+        ),
+        url('../images/movie.jpeg');                       /* Cinema backdrop photograph */
     background-size: cover;
     background-position: center;
-    background-repeat: no-repeat;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 20px;
-    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 24px;
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.5);
 }
 
+/* Subtle glowing top edge accent bar across the hero card */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;                                     /* Pin to top edge (top:0, left:0, right:0) */
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.8), rgba(56, 189, 248, 0.8), transparent);
+    pointer-events: none;                                  /* Prevent pseudo-element from blocking clicks */
+}
+
+/* Left hero text container */
 .hero-content {
+    position: relative;
+    z-index: 2;                                            /* Sit above hero background layers */
     width: 100%;
-    max-width: 690px;
+    max-width: 660px;                                      /* Keep line lengths comfortable to read */
 }
 
+/* Standalone block logo ("Egy" in white, "Worse" in pastel purple) */
+.site-logo {
+    display: block;                                        /* Force date pill onto its own line below */
+    width: fit-content;                                    /* Shrink box to exact text width */
+    margin: 0 0 18px;
+    font-size: clamp(2.9rem, 5.6vw, 4.5rem);               /* Fluid display size */
+    font-weight: 900;
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    -webkit-text-stroke: 1.5px #ffffff;                    /* Extra stroke thickness for heavy block look */
+    paint-order: stroke fill;                              /* Draw stroke behind fill so letters stay crisp */
+    text-shadow:
+        0 4px 0 rgba(99, 102, 241, 0.55),                  /* Solid indigo 3D drop offset */
+        0 8px 24px rgba(0, 0, 0, 0.65);                    /* Soft ambient shadow */
+}
+
+.site-logo span {
+    color: var(--logo-light-purple);                       /* Highlight "Worse" in pastel purple */
+    -webkit-text-stroke: 1.5px var(--logo-light-purple);
+    paint-order: stroke fill;
+    text-shadow:
+        0 4px 0 rgba(124, 58, 237, 0.55),
+        0 0 26px rgba(237, 233, 254, 0.45);                /* Subtle outer glow on second half of logo */
+}
+
+/* Current date pill badge */
 .hero-date {
     display: inline-flex;
     align-items: center;
     margin: 0;
-    padding: 7px 12px;
+    padding: 7px 14px;
     color: #bae6fd;
-    background: rgba(56, 189, 248, 0.13);
+    background: rgba(56, 189, 248, 0.14);
     border: 1px solid rgba(56, 189, 248, 0.42);
-    border-radius: 30px;
-    font-size: 0.85rem;
-    font-weight: 700;
+    border-radius: 999px;                                  /* Full pill shape */
+    font-size: 0.84rem;
 }
 
+/* Hero headline (personalized welcome or site tagline) */
 .hero h1 {
-    margin: 17px 0 12px;
+    margin: 16px 0 12px;
     color: var(--text-main);
-    font-size: clamp(2rem, 4vw, 3rem);
-    line-height: 1.15;
-    letter-spacing: -0.04em;
+    font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+    font-weight: normal;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
 }
 
+/* Hero description paragraph */
 .hero-subtitle {
-    max-width: 600px;
+    max-width: 590px;
     margin: 0;
-    color: #c2c7dc;
-    font-size: 1rem;
-    line-height: 1.8;
+    color: #c7cde4;
+    font-size: 1.02rem;
+    line-height: 1.65;
 }
 
+/* Row of CTA buttons (Browse Movies, Browse Series, Top Movies, Top Series) */
 .hero-actions {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: wrap;                                       /* Wrap buttons cleanly on narrower screens */
     gap: 11px;
-    margin-top: 25px;
+    margin-top: 26px;
 }
 
-.hero-actions .btn {
-    min-height: 44px;
+/* Base pill button style */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;                                      /* Accessible touch target height */
+    padding: 0 20px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 0.92rem;
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast);
 }
 
-/* Content sections */
-.home-section {
-    margin-bottom: 26px;
-    padding: 23px;
-    background: var(--surface-glass);
-    border: 1px solid var(--surface-border);
+/* Primary gradient CTA ("Browse Movies (100)") */
+.btn-primary {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: var(--text-main);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.45);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px) scale(1.01);
+    box-shadow: 0 10px 26px rgba(99, 102, 241, 0.65);
+}
+
+/* Secondary frosted pill buttons */
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-main);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.btn-secondary:hover {
+    border-color: var(--accent-secondary);
+    background: rgba(56, 189, 248, 0.14);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   HERO SPOTLIGHT CARD (#1 Top Rated Movie on Right Side of Hero)
+   ========================================================================== */
+.hero-spotlight {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 230px;                                       /* Fixed 230px width, never shrinks or grows */
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: var(--text-main);
+    background: rgba(22, 25, 38, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 18px;
+    overflow: hidden;
+    transform: rotate(2.5deg);                             /* Playful slight tilt */
+    box-shadow: 0 20px 42px rgba(0, 0, 0, 0.6);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
+.hero-spotlight:hover {
+    transform: rotate(0deg) translateY(-6px) scale(1.02);  /* Straightens and lifts on hover */
+    border-color: rgba(245, 158, 11, 0.75);                /* Amber border highlight */
+    box-shadow: 0 26px 50px rgba(0, 0, 0, 0.72);
+}
+
+/* Floating top-left rating badge on the spotlight poster */
+.spotlight-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 2;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    color: var(--accent-amber);
+    background: rgba(11, 13, 23, 0.85);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    backdrop-filter: blur(8px);
+}
+
+/* Spotlight poster image constrained to 2:3 movie poster ratio */
+.hero-spotlight img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    display: block;
+    background: #101322;
+}
+
+/* Bottom caption bar inside the spotlight card */
+.spotlight-caption {
+    padding: 12px 14px;
+    background: linear-gradient(180deg, rgba(22, 25, 38, 0.96), rgba(14, 16, 28, 0.99));
+}
+
+.spotlight-tag {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--accent-secondary);
+    margin-bottom: 3px;
+}
+
+.spotlight-caption strong {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: normal;
+    white-space: nowrap;                                   /* Keep title on single line */
+    overflow: hidden;                                      /* Clip long titles cleanly */
+    text-overflow: ellipsis;                               /* Append "..." if title overflows */
+}
+
+/* ==========================================================================
+   CONTENT SECTIONS (Top Movies, Latest Movies, Top Series, Genre Table)
+   ========================================================================== */
+.home-section {
+    margin-bottom: 28px;
+    padding: 24px;
+    background: var(--surface-glass);
+    backdrop-filter: blur(16px);                           /* Frosted glass blur effect */
+    -webkit-backdrop-filter: blur(16px);                   /* Safari support */
+    border: 1px solid var(--surface-border);
+    border-radius: 20px;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32);
+}
+
+/* Section heading + "View all ->" pill link */
 .section-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 14px;
     margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
 }
 
 .section-header h2 {
     margin: 0;
     color: var(--text-main);
-    font-size: 1.4rem;
-    line-height: 1.3;
+    font-size: 1.45rem;
+    font-weight: normal;
 }
 
 .section-header a {
     flex-shrink: 0;
     color: var(--accent-secondary);
+    text-decoration: none;
     font-size: 0.9rem;
-    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    transition: all var(--transition-fast);
 }
 
 .section-header a:hover {
     color: var(--text-main);
+    background: rgba(56, 189, 248, 0.18);
+    transform: translateX(2px);
 }
 
-/* Movie cards are generated by card() in utilities.php */
+/* 3-column grid for card($m) and series_card($s) */
 .movies-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 21px;
-    align-items: stretch;
+    grid-template-columns: repeat(3, minmax(0, 1fr));      /* 3 equal columns without grid blowout */
+    gap: 22px;
+    align-items: stretch;                                  /* Equal card heights across each row */
 }
 
-.movies-grid > * {
+/* ==========================================================================
+   MEDIA CARDS (Shared by card() and series_card() on Home Page)
+   ========================================================================== */
+.movie-card {
+    position: relative;                                    /* Anchor for ::after diagonal sheen */
+    display: flex;
+    flex-direction: column;
     min-width: 0;
+    text-decoration: none;
+    color: var(--text-main);
+    background: linear-gradient(180deg, rgba(30, 34, 52, 0.85), rgba(20, 23, 36, 0.95));
+    border: 1px solid var(--surface-border);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
-.movies-grid img {
-    max-width: 100%;
-    height: auto;
+/* Diagonal glass light sweep pseudo-element */
+.movie-card::after {
+    content: "";
+    position: absolute;
+    top: -40%;
+    left: -120%;                                           /* Start off-screen to the left */
+    width: 65%;
+    height: 180%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.09), transparent);
+    transform: rotate(22deg);
+    transition: left 0.55s ease;
+    pointer-events: none;
 }
 
-/* Genre overview table */
+.movie-card:hover {
+    transform: translateY(-6px) scale(1.012);              /* Lift card slightly on hover */
+    border-color: rgba(99, 102, 241, 0.72);
+    box-shadow: 0 18px 34px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(99, 102, 241, 0.25);
+}
+
+/* Sweep light sheen across card on hover */
+.movie-card:hover::after {
+    left: 140%;
+}
+
+/* Card poster image */
+.movie-poster {
+    width: 100%;
+    aspect-ratio: 2 / 3;                                   /* Enforce standard 2:3 poster aspect ratio */
+    object-fit: cover;
+    display: block;
+    background: #111422;
+    transition: transform 0.35s ease;
+}
+
+.movie-card:hover .movie-poster {
+    transform: scale(1.03);                                /* Subtle zoom on poster image */
+}
+
+/* Card text content block */
+.movie-info {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;                                               /* Fill remaining height so rating badge pins to bottom */
+}
+
+.movie-title {
+    margin: 0;
+    font-size: 1.02rem;
+    font-weight: normal;
+}
+
+.movie-meta {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+/* Star rating pill pinned to bottom-left of card */
+.movie-rating {
+    margin-top: auto;                                      /* Push badge to bottom of flex column */
+    align-self: flex-start;
+    font-size: 0.85rem;
+    color: var(--accent-amber);
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+/* ==========================================================================
+   GENRE OVERVIEW TABLE
+   ========================================================================== */
 .genre-table {
     width: 100%;
-    overflow: hidden;
     border-collapse: collapse;
     background: var(--surface-card);
     border: 1px solid var(--surface-border);
-    border-radius: 12px;
+    border-radius: 14px;
+    overflow: hidden;
 }
 
 .genre-table th,
 .genre-table td {
-    padding: 13px 15px;
+    padding: 13px 16px;
     text-align: left;
-    border-bottom: 1px solid var(--surface-border);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .genre-table th {
     color: var(--accent-secondary);
-    background: #232633;
+    background: rgba(99, 102, 241, 0.14);
     font-size: 0.88rem;
-    font-weight: 700;
+    font-weight: normal;
 }
 
 .genre-table td {
@@ -161,11 +454,11 @@
 
 .genre-table td a {
     color: var(--accent-secondary);
-    font-weight: 600;
+    text-decoration: none;
 }
 
 .genre-table td a:hover {
-    color: #fff;
+    color: var(--text-main);
     text-decoration: underline;
 }
 
@@ -174,24 +467,39 @@
 }
 
 .genre-table tbody tr:hover {
-    background: rgba(255, 255, 255, 0.045);
+    background: rgba(99, 102, 241, 0.08);
 }
 
 .genre-table tbody tr:last-child td {
-    border-bottom: 0;
+    border-bottom: 0;                                      /* Remove bottom border on final row */
 }
 
-/* Responsive layout */
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+/* Stack hero spotlight below hero text on tablets/smaller laptops */
+@media (max-width: 1020px) {
+    .hero {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero-spotlight {
+        width: 100%;
+        max-width: 260px;
+        transform: rotate(0deg);                           /* Remove tilt when stacked vertically */
+    }
+}
+
+/* Switch from 3 columns to 2 columns on medium viewports */
 @media (max-width: 900px) {
     .movies-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-
-    .hero {
-        min-height: 300px;
-    }
 }
 
+/* Mobile phone layout adjustments */
 @media (max-width: 600px) {
     .home-page {
         width: calc(100% - 24px);
@@ -201,42 +509,20 @@
     .hero {
         min-height: 280px;
         padding: 23px 19px;
-        background-image:
-            linear-gradient(rgba(11, 13, 23, 0.84), rgba(11, 13, 23, 0.88)),
-            url('../images/movie.jpeg');
-        background-position: center;
-        border-radius: 15px;
+        border-radius: 18px;
     }
 
     .hero h1 {
-        font-size: 1.8rem;
-    }
-
-    .hero-subtitle {
-        font-size: 0.93rem;
-    }
-
-    .hero-actions {
-        gap: 9px;
+        font-size: 1.85rem;
     }
 
     .hero-actions .btn {
-        width: 100%;
+        width: 100%;                                       /* Full-width stacked buttons on mobile */
     }
 
     .home-section {
         padding: 16px 13px;
-        border-radius: 15px;
-    }
-
-    .section-header {
-        align-items: flex-start;
-        flex-wrap: wrap;
-        margin-bottom: 15px;
-    }
-
-    .section-header h2 {
-        font-size: 1.2rem;
+        border-radius: 16px;
     }
 
     .movies-grid {
@@ -245,18 +531,13 @@
     }
 
     .genre-table {
-        display: block;
+        display: block;                                    /* Allow horizontal scrolling for table on narrow phones */
         overflow-x: auto;
         white-space: nowrap;
     }
-
-    .genre-table th,
-    .genre-table td {
-        padding: 10px;
-        font-size: 0.82rem;
-    }
 }
 
+/* Single-column card stack on ultra-narrow screens */
 @media (max-width: 360px) {
     .movies-grid {
         grid-template-columns: 1fr;

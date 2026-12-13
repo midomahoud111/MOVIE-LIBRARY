@@ -19,6 +19,7 @@
     --transition-fast: 0.2s ease;
     --border-radius: 12px;
     --content-width: 1200px;
+    --logo-light-purple: #ceb1df;
 }
 
 /* Reset and base */
@@ -120,9 +121,12 @@ textarea:focus-visible {
     color: var(--text-main);
 }
 
-.logo strong,
+.logo strong {
+    color: var(--logo-light-purple);
+}
+
 .footer-logo strong {
-    color: var(--accent-secondary);
+    color: var(--accent-secondary); /* Keeps "Library" in footer blue, or change to var(--logo-light-purple) */
 }
 
 .logo-mark {

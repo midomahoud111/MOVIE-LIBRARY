@@ -1,50 +1,51 @@
 <?php
 include 'utilities.php';
 
-$movie_id = (int)($_GET['id'] ?? 0);
-if ($movie_id <= 0) {
+$movie_id = (int)($_GET['id'] ?? 0);                   // Read and sanitize movie ID from query string (?id=...)
+if ($movie_id <= 0) {                                  // Reject missing or non-positive IDs
     header('Location: movies.php');
     exit;
 }
 
-// Fetch movie details + aggregated user rating
+// Fetch movie details + aggregated community rating & vote count
 $sql  = movie_select_sql() . ' WHERE m.id = ? GROUP BY m.id';
 $stmt = $db->prepare($sql);
-$stmt->bind_param('i', $movie_id);
+$stmt->bind_param('i', $movie_id);                     // Bind integer movie_id
 $stmt->execute();
-$movie = $stmt->get_result()->fetch_assoc();
+$movie = $stmt->get_result()->fetch_assoc();           // Fetch single movie row (or null if not found)
 $stmt->close();
 
-if (!$movie) {
+if (!$movie) {                                         // Redirect if ID does not exist in movies table
     header('Location: movies.php');
     exit;
 }
 
-$inWatchlist = false;
-$userScore   = 0;
+$inWatchlist = false;                                  // Default state for guests or unsaved movies
+$userScore   = 0;                                      // Default score (0 means user has not rated yet)
 
-if (logged_in()) {
+if (logged_in()) {                                     // Load user-specific watchlist & rating state if authenticated
     $user_id = (int)$_SESSION['user_id'];
 
-    // Check if movie is already in user's watchlist
+    // Check if this movie is already in the user's watchlist
     $stmt = $db->prepare('SELECT id FROM watchlist WHERE user_id = ? AND movie_id = ?');
     $stmt->bind_param('ii', $user_id, $movie_id);
     $stmt->execute();
-    $inWatchlist = (bool)$stmt->get_result()->fetch_assoc();
+    $inWatchlist = (bool)$stmt->get_result()->fetch_assoc(); // True if a matching row exists
     $stmt->close();
 
-    // Check user's existing rating if any
+    // Check if the user has already submitted a 1–10 score for this movie
     $stmt = $db->prepare('SELECT score FROM ratings WHERE user_id = ? AND movie_id = ?');
     $stmt->bind_param('ii', $user_id, $movie_id);
     $stmt->execute();
     $ratingRow = $stmt->get_result()->fetch_assoc();
     if ($ratingRow) {
-        $userScore = (int)$ratingRow['score'];
+        $userScore = (int)$ratingRow['score'];         // Pre-select user's previous rating in the dropdown
     }
     $stmt->close();
 }
 
 $poster = !empty($movie['poster']) ? $movie['poster'] : 'default.svg';
+$isSeries = ($movie_id > 100);                         // Legacy format badge check
 
 include 'includes/header.php';
 ?>
@@ -62,13 +63,17 @@ include 'includes/header.php';
     </div>
 
     <div class="detail-info">
-      <h1><?= e($movie['title']) ?> <span class="release-year">(<?= (int)$movie['release_year'] ?>)</span></h1>
+      <h1>
+        <?= e($movie['title']) ?>
+        <span class="release-year">(<?= (int)$movie['release_year'] ?>)</span>
+        <span class="format-badge"><?= $isSeries ? 'TV Series' : 'Movie' ?></span>
+      </h1>
       <p class="movie-summary"><?= e($movie['summary']) ?></p>
 
       <table class="movie-specs-table">
         <tbody>
           <tr>
-            <th>Director</th>
+            <th><?= $isSeries ? 'Creator / Director' : 'Director' ?></th>
             <td><?= e($movie['director']) ?></td>
           </tr>
           <tr>
@@ -100,11 +105,12 @@ include 'includes/header.php';
 
   <section id="user-actions" class="movie-actions">
     <?php if (logged_in()): ?>
+      <!-- Card 1: Toggle Watchlist Form -->
       <div class="action-card">
         <h2>Watchlist</h2>
         <form method="post" action="watchlist_toggle.php" class="watchlist-form">
           <input type="hidden" name="movie_id" value="<?= $movie_id ?>">
-          <input type="hidden" name="back" value="movie">
+          <input type="hidden" name="back" value="movie"> <!-- Tells watchlist_toggle.php to redirect back here -->
           <input type="hidden" name="action" value="<?= $inWatchlist ? 'remove' : 'add' ?>">
           <button type="submit" id="watchlist-btn" class="<?= $inWatchlist ? 'btn-remove' : 'btn-add' ?>">
             <?= $inWatchlist ? 'Remove from Watchlist' : '+ Add to Watchlist' ?>
@@ -112,6 +118,7 @@ include 'includes/header.php';
         </form>
       </div>
 
+      <!-- Card 2: Submit / Update Rating Form -->
       <div class="action-card">
         <h2>Your Rating</h2>
         <form method="post" action="rate.php" class="rate-form">
@@ -131,7 +138,7 @@ include 'includes/header.php';
       </div>
     <?php else: ?>
       <p class="login-prompt">
-        <a href="login.php">Log in</a> or <a href="register.php">create an account</a> to rate this movie or add it to your watchlist.
+        <a href="login.php">Log in</a> or <a href="register.php">create an account</a> to rate this title or add it to your watchlist.
       </p>
     <?php endif; ?>
   </section>

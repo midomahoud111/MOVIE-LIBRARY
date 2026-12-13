@@ -1,52 +1,101 @@
 -- =====================================================
--- EGYWORSE (Movie Library) - database schema
+-- EGYWORSE - Complete Database Schema (Movies + Series)
 -- =====================================================
-SET NAMES utf8mb4;
-DROP TABLE IF EXISTS watchlist;
-DROP TABLE IF EXISTS ratings;
-DROP TABLE IF EXISTS users;
-DROP TABLE IF EXISTS movies;
--- users one row per account 
--- movies one row per movie
--- ratings which user rated which movie, from 1 to 10
--- watchlist which user saved which movie
+SET NAMES utf8mb4;                                     -- Ensure full UTF-8 support (accents, special characters, emojis)
+
+-- Drop child tables first (tables with FOREIGN KEYs) before parent tables to avoid constraint errors
+DROP TABLE IF EXISTS series_watchlist;                 -- Bridge table linking users <-> saved series
+DROP TABLE IF EXISTS series_ratings;                   -- Bridge table linking users <-> series scores
+DROP TABLE IF EXISTS series;                           -- Parent table storing TV series metadata
+DROP TABLE IF EXISTS watchlist;                        -- Bridge table linking users <-> saved movies
+DROP TABLE IF EXISTS ratings;                          -- Bridge table linking users <-> movie scores
+DROP TABLE IF EXISTS movies;                           -- Parent table storing movie metadata
+DROP TABLE IF EXISTS users;                            -- Parent table storing user accounts
+
+-- 1. USERS TABLE: Stores registered accounts
 CREATE TABLE users (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  username VARCHAR(50) NOT NULL UNIQUE,
-  email VARCHAR(100) NOT NULL UNIQUE,
-  password_hash VARCHAR(255) NOT NULL,
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+  id INT AUTO_INCREMENT PRIMARY KEY,                   -- Unique numeric user identifier
+  username VARCHAR(50) NOT NULL UNIQUE,                -- Display name; UNIQUE prevents duplicate usernames
+  email VARCHAR(100) NOT NULL UNIQUE,                  -- Login identifier; UNIQUE prevents duplicate emails
+  password_hash VARCHAR(255) NOT NULL,                 -- Stores password_hash() output (never plain-text passwords)
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP       -- Automatically records account creation date/time
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;               -- InnoDB engine is required to enforce FOREIGN KEY constraints
+
+-- 2. MOVIES TABLE: Stores the 100 catalog films
 CREATE TABLE movies (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  title VARCHAR(150) NOT NULL,
-  release_year SMALLINT NOT NULL,
-  director VARCHAR(100),
-  cast_main VARCHAR(255),
-  genre VARCHAR(30) NOT NULL,
-  summary TEXT,
-  poster VARCHAR(150),
-  imdb_rating DECIMAL(3,1),
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  id INT AUTO_INCREMENT PRIMARY KEY,                   -- Unique numeric movie identifier
+  title VARCHAR(150) NOT NULL,                         -- Movie title
+  release_year SMALLINT NOT NULL,                      -- 4-digit release year
+  director VARCHAR(100),                               -- Director name(s)
+  cast_main VARCHAR(255),                              -- Lead actors comma-separated
+  genre VARCHAR(30) NOT NULL,                          -- Primary genre used for filtering/grouping
+  summary TEXT,                                        -- Plot synopsis
+  poster VARCHAR(150),                                 -- Filename inside images/posters/ (e.g., movie-1.svg)
+  imdb_rating DECIMAL(3,1),                            -- Fallback rating (e.g., 8.5) shown when community votes = 0
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP       -- Record insertion timestamp
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 3. MOVIE RATINGS TABLE: Many-to-many relationship between users and movies with a score
 CREATE TABLE ratings (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  user_id INT NOT NULL,
-  movie_id INT NOT NULL,
-  score TINYINT NOT NULL CHECK (score BETWEEN 1 AND 10),
-  UNIQUE (user_id, movie_id),
-  FOREIGN KEY (user_id) REFERENCES users(id),
-  FOREIGN KEY (movie_id) REFERENCES movies(id)
+  id INT AUTO_INCREMENT PRIMARY KEY,                   -- Unique rating row ID
+  user_id INT NOT NULL,                                -- References users.id
+  movie_id INT NOT NULL,                               -- References movies.id
+  score TINYINT NOT NULL CHECK (score BETWEEN 1 AND 10), -- Enforces valid 1–10 score at the database level
+  UNIQUE (user_id, movie_id),                          -- Composite unique key: 1 user can rate each movie only once
+  FOREIGN KEY (user_id) REFERENCES users(id),          -- Prevents orphan ratings for non-existent users
+  FOREIGN KEY (movie_id) REFERENCES movies(id)         -- Prevents rating a non-existent movie
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 4. MOVIE WATCHLIST TABLE: Many-to-many saved list between users and movies
 CREATE TABLE watchlist (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  user_id INT NOT NULL,
-  movie_id INT NOT NULL,
-  added_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  UNIQUE (user_id, movie_id),
-  FOREIGN KEY (user_id) REFERENCES users(id),
-  FOREIGN KEY (movie_id) REFERENCES movies(id)
+  id INT AUTO_INCREMENT PRIMARY KEY,                   -- Unique watchlist entry ID
+  user_id INT NOT NULL,                                -- References users.id
+  movie_id INT NOT NULL,                               -- References movies.id
+  added_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,        -- Used to sort watchlist newest-added first
+  UNIQUE (user_id, movie_id),                          -- Prevents saving the same movie twice for the same user
+  FOREIGN KEY (user_id) REFERENCES users(id),          -- Links to users table
+  FOREIGN KEY (movie_id) REFERENCES movies(id)         -- Links to movies table
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 5. SERIES TABLE [NEW]: Stores the 50 catalog TV series
+CREATE TABLE series (
+  id INT AUTO_INCREMENT PRIMARY KEY,                   -- Unique numeric series identifier
+  title VARCHAR(150) NOT NULL,                         -- Series title
+  release_year SMALLINT NOT NULL,                      -- First-air release year
+  seasons SMALLINT UNSIGNED NOT NULL,                  -- Total number of seasons (unsigned = non-negative)
+  episodes SMALLINT UNSIGNED NOT NULL,                 -- Total number of episodes across all seasons
+  creator VARCHAR(100),                                -- Showrunner / creator name(s)
+  cast_main VARCHAR(255),                              -- Main cast comma-separated
+  genre VARCHAR(30) NOT NULL,                          -- Primary genre for filtering
+  summary TEXT,                                        -- Series synopsis
+  poster VARCHAR(150),                                 -- Poster filename (e.g., series-1.svg)
+  imdb_rating DECIMAL(3,1),                            -- Fallback rating shown when community votes = 0
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP       -- Record insertion timestamp
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 6. SERIES RATINGS TABLE [NEW]: Stores 1–10 user ratings for TV series
+CREATE TABLE series_ratings (
+  id INT AUTO_INCREMENT PRIMARY KEY,                   -- Unique series rating row ID
+  user_id INT NOT NULL,                                -- References users.id
+  series_id INT NOT NULL,                              -- References series.id
+  score TINYINT NOT NULL CHECK (score BETWEEN 1 AND 10), -- Enforces 1–10 score range
+  UNIQUE (user_id, series_id),                         -- Enables ON DUPLICATE KEY UPDATE in rate_series.php
+  FOREIGN KEY (user_id) REFERENCES users(id),          -- Links to users table
+  FOREIGN KEY (series_id) REFERENCES series(id)        -- Links to series table
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 7. SERIES WATCHLIST TABLE [NEW]: Stores saved TV series per user
+CREATE TABLE series_watchlist (
+  id INT AUTO_INCREMENT PRIMARY KEY,                   -- Unique series watchlist entry ID
+  user_id INT NOT NULL,                                -- References users.id
+  series_id INT NOT NULL,                              -- References series.id
+  added_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,        -- Timestamp when user added the series
+  UNIQUE (user_id, series_id),                         -- Enables INSERT IGNORE in series_watchlist_toggle.php
+  FOREIGN KEY (user_id) REFERENCES users(id),          -- Links to users table
+  FOREIGN KEY (series_id) REFERENCES series(id)        -- Links to series table
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Followed by INSERT INTO movies (...) [100 rows] and INSERT INTO series (...) [50 rows]
 
 INSERT INTO movies (title, release_year, director, cast_main, genre, summary, poster, imdb_rating) VALUES
 ('Dune: Part Two',2024,'Denis Villeneuve','Timothée Chalamet, Zendaya','Sci-Fi','Paul Atreides joins the Fremen on the desert planet Arrakis and rises as a leader among them while seeking revenge on the conspirators who destroyed his family. As the war for the planet grows and he falls for Chani, he must choose between his love and the terrible future he has foreseen.','movie-1.svg',8.5),

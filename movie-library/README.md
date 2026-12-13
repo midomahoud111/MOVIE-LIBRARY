@@ -12,19 +12,24 @@
 
 ## ملفات المشروع
 
-```
-movie-library/
-├── utilities.php          الاتصال بالداتابيز + الـ session + دوال مساعدة
-├── index.php              الصفحة الرئيسية
-├── movies.php             كل الأفلام + بحث وفلترة وترتيب
-├── movie.php              تفاصيل فيلم + التقييم + المفضلة
-├── watchlist.php          قائمة المستخدم
-├── login.php / register.php / logout.php
-├── rate.php               حفظ التقييم
-├── watchlist_toggle.php   إضافة وحذف من المفضلة
-├── schema.sql             الجداول و20 فيلم
-├── includes/              header.php و footer.php
-├── css/                   common.css + ملف لكل صفحة
-├── js/                    ملف لكل صفحة
-└── images/posters/        البوسترات
-```
+MOVIE-LIBRARY/
+├── movie-library/
+│   ├── utilities.php                الاتصال بالداتابيز + الـ session + دوال مساعدة
+│   ├── index.php                    الصفحة الرئيسية (أفلام ومسلسلات + Spotlight)
+│   ├── movies.php                   كل الأفلام + بحث وفلترة وترتيب
+│   ├── movie.php                    تفاصيل فيلم + التقييم + المفضلة
+│   ├── series.php                   كل المسلسلات + بحث وفلترة وترتيب
+│   ├── show.php                     تفاصيل مسلسل + التقييم + المفضلة
+│   ├── watchlist.php                قائمة المستخدم (الأفلام والمسلسلات)
+│   ├── login.php / register.php / logout.php
+│   ├── rate.php / rate_series.php   حفظ تقييم الأفلام والمسلسلات
+│   ├── watchlist_toggle.php         إضافة وحذف فيلم من المفضلة
+│   ├── series_watchlist_toggle.php  إضافة وحذف مسلسل من المفضلة
+│   ├── schema.sql                   الجداول + 100 فيلم و 50 مسلسل
+│   ├── includes/                    header.php و footer.php
+│   ├── css/                         common.css + ملفات تنسيق الصفحات
+│   ├── js/                          ملف لكل صفحة
+│   ├── images/posters/              بوسترات الأفلام والمسلسلات
+│   └── README.md                    توثيق المشروع
+├── .gitignore
+└── README.md
